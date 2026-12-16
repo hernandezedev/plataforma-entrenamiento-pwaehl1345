@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b4a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Plataforma de entrenamiento</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="mark" aria-hidden="true">CC</div>
+      <div class="heading">
+        <p class="eyebrow">HERRAMIENTAS DE ENTRENAMIENTO</p>
+        <h1>Plataforma de entrenamiento</h1>
+        <p class="sub">Registro de entrenamientos y temporizador</p>
+      </div>
+      <span id="status" class="status">Configuración</span>
+    </header>
+
+    <section id="homeMenu" class="home-menu" aria-labelledby="homeTitle">
+      <div class="home-intro">
+        <p class="eyebrow">MENÚ PRINCIPAL</p>
+        <h2 id="homeTitle">¿Qué quieres hacer?</h2>
+        <p>Selecciona una herramienta para continuar.</p>
+      </div>
+      <div class="module-cards">
+        <article class="module-card">
+          <div class="module-card-icon" aria-hidden="true">01</div>
+          <h3>Registro de entrenamientos</h3>
+          <p>Organiza alumnos y ejercicios, registra las mediciones y consulta o exporta los resultados.</p>
+          <button id="openTrainingButton" type="button" class="button primary">Abrir registro <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="module-card">
+          <div class="module-card-icon" aria-hidden="true">02</div>
+          <h3>Temporizador</h3>
+          <p>Configura intervalos de trabajo y descanso con avisos sonoros.</p>
+          <button id="openBoxingButton" type="button" class="button primary">Abrir temporizador <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <div id="trainingModule" class="module-view" hidden>
+      <div class="module-toolbar"><button id="trainingHomeButton" type="button" class="button secondary">← Menú principal</button></div>
+    <p id="storageMessage" class="error" role="alert" aria-live="polite"></p>
+    <div class="actions backup-actions"><button id="backupButton" type="button" class="button secondary">Descargar respaldo JSON</button></div>
+    <section class="summary" aria-label="Resumen">
+      <div><span class="metric-label">Alumnos</span><strong id="studentCount">0</strong></div>
+      <div><span class="metric-label">Ejercicios</span><strong id="exerciseCount">0</strong></div>
+      <div><span class="metric-label">Procesados</span><strong id="recordCount">0/0</strong></div>
+    </section>
+
+    <section id="setupPanel" class="panel">
+      <div class="section-title"><span class="number">1</span><div><h2>Datos de la sesión</h2><p>Define el nombre, la fecha y la hora del circuito.</p></div></div>
+      <div class="form-grid">
+        <label class="wide">Nombre del circuito<input id="sessionTitle" value="Circuito de entrenamiento" maxlength="100"></label>
+        <label>Fecha<input id="sessionDate" type="date"></label>
+        <label>Hora<input id="sessionTime" type="time"></label>
+      </div>
+      <div class="divider"></div>
+      <div class="section-title"><span class="number">2</span><div><h2>Alumnos</h2><p>Agrega a cada participante una sola vez.</p></div></div>
+      <form id="studentForm" class="add-form">
+        <input id="studentInput" placeholder="Nombre del alumno" aria-label="Nombre del alumno" maxlength="80" required>
+        <button type="submit" class="button secondary">+ Agregar alumno</button>
+      </form>
+      <ul id="studentList" class="name-list"></ul>
+      <div class="divider"></div>
+      <div class="section-title"><span class="number">3</span><div><h2>Ejercicios</h2><p>El orden de la lista define el orden de medición.</p></div></div>
+      <form id="exerciseForm" class="add-form">
+        <input id="exerciseInput" placeholder="Ej. Sentadillas" aria-label="Nombre del ejercicio" maxlength="80" required>
+        <button type="submit" class="button secondary">+ Agregar ejercicio</button>
+      </form>
+      <ul id="exerciseList" class="name-list"></ul>
+      <p id="setupError" class="error" role="alert"></p>
+      <div class="actions"><button id="startButton" class="button primary">Comenzar medición <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section id="measurePanel" class="panel hidden">
+      <div class="measure-head">
+        <div><p class="eyebrow">EJERCICIO <span id="exercisePosition">1</span></p><h2 id="currentExercise">Sentadillas</h2></div>
+        <span id="measureProgress" class="progress-pill">1 / 1</span>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="measure-card">
+        <p class="metric-label">ALUMNO ACTUAL</p>
+        <h3 id="currentStudent">Alumno</h3>
+        <form id="measurementForm">
+          <label for="resultInput">Total realizado</label>
+          <input id="resultInput" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required>
+          <p id="measureError" class="error" role="alert"></p>
+          <button type="submit" class="button primary full">Guardar y continuar <span aria-hidden="true">→</span></button>
+          <button id="skipStudentButton" type="button" class="button secondary full">Saltar alumno (ausente)</button>
+        </form>
+        <p class="hint">Registra el resultado o marca al alumno como ausente. El siguiente ejercicio comienza cuando todos los alumnos se hayan procesado.</p>
+      </div>
+      <h3 class="list-heading">Progreso de este ejercicio</h3>
+      <ul id="measureStudentList" class="progress-list"></ul>
+      <div class="actions"><button id="cancelButton" class="button text-button">Cancelar medición y volver a configuración</button></div>
+    </section>
+
+    <section id="resultsPanel" class="panel hidden">
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <h2 class="results-title">Circuito finalizado</h2>
+      <p class="results-sub">Todos los alumnos fueron registrados o marcados como ausentes.</p>
+      <div class="result-meta"><strong id="resultTitle"></strong><span id="resultDateTime"></span></div>
+      <div class="table-wrap"><table id="resultsTable"></table></div>
+      <div class="actions export-actions">
+        <button id="csvButton" class="button secondary">Copiar tabla</button>
+        <button id="pdfButton" class="button primary">Guardar como PDF</button>
+      </div>
+      <p id="exportMessage" class="hint" aria-live="polite">El PDF se genera mediante la opción de impresión del navegador.</p>
+      <div class="actions"><button id="newSessionButton" class="button text-button">Iniciar una nueva sesión</button></div>
+    </section>
+    </div>
+
+    <section id="boxingModule" class="panel module-view" aria-labelledby="boxingTitle" hidden>
+      <div class="module-toolbar"><button id="boxingHomeButton" type="button" class="button secondary">← Menú principal</button></div>
+      <div class="section-title"><span class="number">1</span><div><h2 id="boxingTitle">Temporizador</h2><p>Herramienta independiente del registro de entrenamientos.</p></div></div>
+      <div class="clock-settings">
+        <label>Asaltos<input id="roundCount" type="number" min="1" max="20" step="1" value="3" inputmode="numeric"></label>
+        <label>Trabajo (minutos)<input id="workMinutes" type="number" min="1" max="15" step="1" value="3" inputmode="numeric"></label>
+        <label>Descanso (minutos)<input id="restMinutes" type="number" min="0" max="10" step="1" value="1" inputmode="numeric"></label>
+      </div>
+      <p id="clockError" class="error" role="alert" aria-live="polite"></p>
+      <div class="clock-face" aria-live="off">
+        <p id="clockPhase" class="eyebrow">LISTO PARA COMENZAR</p>
+        <p id="clockTime" class="clock-time" role="timer" aria-label="Tiempo restante">03:00</p>
+        <p id="clockRound" class="clock-round">Asalto 1 de 3</p>
+      </div>
+      <div class="actions clock-actions">
+        <button id="clockStart" type="button" class="button primary">Iniciar</button>
+        <button id="clockPause" type="button" class="button secondary" disabled>Pausar</button>
+        <button id="clockResume" type="button" class="button secondary" disabled>Reanudar</button>
+        <button id="clockNextRound" type="button" class="button secondary" disabled>Saltar al siguiente asalto</button>
+        <button id="clockRestart" type="button" class="button text-button">Reiniciar</button>
+      </div>
+      <p id="clockMessage" class="hint" aria-live="polite">La cuenta previa dura 10 segundos. El sonido se habilita al iniciar. La continuidad con pantalla bloqueada depende del dispositivo y navegador.</p>
+    </section>
+    <footer>Datos locales en este navegador · No se sincronizan entre dispositivos.</footer>
+  </main>
+  <script src="app.js"></script>
+  <script src="boxing-clock.js"></script>
+  <script src="shell.js"></script>
+</body>
+</html>
