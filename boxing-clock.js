@@ -114,44 +114,67 @@
     warning: "sounds/campana-aviso-doble.wav"
   };
 
-  function playSound(kind, repetitions = 1) {
+  const activeSounds = new Set();
+
+  function stopSounds() {
+    state.soundSequence += 1;
+    for (const audio of activeSounds) {
+      try { audio.pause(); audio.currentTime = 0; } catch (_) {}
+    }
+    activeSounds.clear();
+  }
+
+  function playSound(kind, repetitions = 1, sequence = state.soundSequence) {
     if (typeof Audio === "undefined" || !SOUND_FILES[kind] || repetitions < 1) return Promise.resolve();
-    // Reproducir secuencialmente para que las tres señales de inicio no se solapen.
     const playOne = () => new Promise(resolve => {
+      if (state.soundSequence !== sequence) { resolve(); return; }
       let settled = false;
+      let audio;
       const finishPlayback = (failed = false) => {
         if (settled) return;
         settled = true;
+        if (audio) {
+          activeSounds.delete(audio);
+          audio.removeEventListener("ended", onEnded);
+          audio.removeEventListener("error", onError);
+          audio.removeEventListener("pause", onPause);
+        }
         if (failed) $("clockMessage").textContent = "No se pudo reproducir la campana. Comprueba el audio del dispositivo y vuelve a iniciar el temporizador.";
         resolve();
       };
+      const onEnded = () => finishPlayback();
+      const onError = () => finishPlayback(true);
+      const onPause = () => { if (audio && !audio.ended) finishPlayback(); };
       try {
-        const audio = new Audio(SOUND_FILES[kind]);
+        audio = new Audio(SOUND_FILES[kind]);
+        activeSounds.add(audio);
         audio.preload = "auto";
-        audio.addEventListener("ended", () => finishPlayback(), { once: true });
-        audio.addEventListener("error", () => finishPlayback(true), { once: true });
+        audio.addEventListener("ended", onEnded, { once: true });
+        audio.addEventListener("error", onError, { once: true });
+        audio.addEventListener("pause", onPause);
         const playback = audio.play();
         if (playback && typeof playback.catch === "function") playback.catch(() => finishPlayback(true));
       } catch (_) { finishPlayback(true); }
     });
     let chain = Promise.resolve();
-    for (let i = 0; i < repetitions; i++) chain = chain.then(playOne);
+    for (let i = 0; i < repetitions; i++) {
+      chain = chain.then(() => state.soundSequence === sequence ? playOne() : undefined);
+    }
     return chain;
   }
 
-  // Regla única para todas las vistas y controles: trabajo empieza con 3 golpes,
-  // trabajo termina con 2 golpes. No hay señales al entrar ni durante el descanso.
+  // Al cambiar de fase se cancela cualquier señal anterior antes de iniciar la nueva.
   function playWorkStart() {
-    const sequence = ++state.soundSequence;
-    playSound("start", 3).then(() => {
-      if (state.soundSequence !== sequence) return;
-    });
+    stopSounds();
+    const sequence = state.soundSequence;
+    playSound("start", 3, sequence);
   }
 
   function playWorkEnd() {
-    state.soundSequence += 1;
+    stopSounds();
+    const sequence = state.soundSequence;
     // El archivo de aviso contiene exactamente dos golpes.
-    playSound("warning");
+    playSound("warning", 1, sequence);
   }
 
   function render() {
