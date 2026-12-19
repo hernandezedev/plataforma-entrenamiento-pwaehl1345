@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "plataforma-entrenamiento-shell-";
-const CACHE_VERSION = "v15";
+const CACHE_VERSION = "v17";
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const SHELL_FILES = [
@@ -32,9 +32,13 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(SHELL_FILES.map(scopedUrl));
-    // Activar la versión nueva sin esperar a que se cierren todas las pestañas.
-    await self.skipWaiting();
+    // En actualizaciones, esperar a que el usuario pulse «Actualizar ahora».
+    // La primera instalación se activa normalmente porque no hay worker previo.
   })());
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {

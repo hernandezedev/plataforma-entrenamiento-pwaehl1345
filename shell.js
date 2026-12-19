@@ -28,16 +28,31 @@
   controls.trainingHome.addEventListener("click", () => showView("home", controls.openTraining));
   controls.boxingHome.addEventListener("click", () => showView("home", controls.openBoxing));
 
-  // Actualizaciones PWA: buscar versiones nuevas al abrir, volver al primer plano
-  // y periódicamente. No recargar durante un asalto para no interrumpir el cronómetro.
+  // Actualizaciones PWA: detectar y preparar; instalar solo cuando el usuario lo solicite.
   if (typeof navigator !== "undefined" && "serviceWorker" in navigator && window.isSecureContext) {
     let updatePending = false;
     let reloadScheduled = false;
+    let waitingWorker = null;
+    const notice = document.getElementById("updateNotice");
+    const noticeTitle = document.getElementById("updateNoticeTitle");
+    const noticeMessage = document.getElementById("updateNoticeMessage");
+    const updateNow = document.getElementById("updateNowButton");
+    const updateLater = document.getElementById("updateLaterButton");
 
     function clockIsActive() {
       const phase = document.getElementById("clockPhase")?.textContent || "";
-      const activeLabels = ["PREPÁRATE", "TRABAJO", "DESCANSO", "PAUSADO"];
-      return activeLabels.includes(phase.trim());
+      return ["PREPÁRATE", "TRABAJO", "DESCANSO", "PAUSADO"].includes(phase.trim());
+    }
+
+    function showUpdateNotice(worker) {
+      waitingWorker = worker;
+      updatePending = true;
+      if (notice) notice.hidden = false;
+      if (noticeTitle) noticeTitle.textContent = "Nueva versión disponible";
+      if (noticeMessage) noticeMessage.textContent = clockIsActive()
+        ? "La actualización está lista. Se aplicará cuando finalice el temporizador."
+        : "Hay una actualización lista. Pulsa «Actualizar ahora» para instalarla.";
+      if (updateNow) updateNow.disabled = clockIsActive();
     }
 
     function reloadWhenSafe() {
@@ -46,43 +61,66 @@
       window.location.reload();
     }
 
-    navigator.serviceWorker.addEventListener("controllerchange", () => {
-      updatePending = true;
-      reloadWhenSafe();
+    updateNow?.addEventListener("click", () => {
+      if (!waitingWorker) return;
+      if (clockIsActive()) {
+        if (noticeMessage) noticeMessage.textContent = "Termina o reinicia el temporizador antes de actualizar para no interrumpir la sesión.";
+        if (updateNow) updateNow.disabled = true;
+        return;
+      }
+      updateNow.disabled = true;
+      if (noticeMessage) noticeMessage.textContent = "Instalando actualización…";
+      waitingWorker.postMessage({ type: "SKIP_WAITING" });
     });
-    window.addEventListener("boxing-clock-state", (event) => {
-      if (["idle", "finished"].includes(event.detail?.phase)) reloadWhenSafe();
+    updateLater?.addEventListener("click", () => {
+      if (notice) notice.hidden = true;
+    });
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (updatePending) reloadWhenSafe();
+    });
+    window.addEventListener("boxing-clock-state", () => {
+      if (updatePending && !clockIsActive()) {
+        if (noticeMessage) noticeMessage.textContent = "La actualización está lista. Pulsa «Actualizar ahora» para aplicarla.";
+        if (updateNow) updateNow.disabled = false;
+      }
     });
 
     async function checkForUpdate(registration) {
-      try {
-        await registration.update();
-      } catch (error) {
-        // La aplicación continúa operativa offline; se reintentará al recuperar conexión.
-        console.info("Comprobación de actualización no disponible.", error);
-      }
+      try { await registration.update(); }
+      catch (error) { console.info("Comprobación de actualización no disponible.", error); }
+      if (registration.waiting && navigator.serviceWorker.controller) showUpdateNotice(registration.waiting);
+    }
+
+    function observeRegistration(registration) {
+      if (registration.waiting && navigator.serviceWorker.controller) showUpdateNotice(registration.waiting);
+      registration.addEventListener("updatefound", () => {
+        const installing = registration.installing;
+        if (!installing) return;
+        installing.addEventListener("statechange", () => {
+          if (installing.state === "installed" && navigator.serviceWorker.controller && registration.waiting) {
+            showUpdateNotice(registration.waiting);
+          }
+        });
+      });
     }
 
     window.addEventListener("load", async () => {
       try {
         const registration = await navigator.serviceWorker.register("./service-worker.js", {
-          scope: "./",
-          updateViaCache: "none"
+          scope: "./", updateViaCache: "none"
         });
+        observeRegistration(registration);
         await checkForUpdate(registration);
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible" && navigator.onLine) checkForUpdate(registration);
         });
-        window.addEventListener("focus", () => {
-          if (navigator.onLine) checkForUpdate(registration);
-        });
+        window.addEventListener("focus", () => { if (navigator.onLine) checkForUpdate(registration); });
         window.addEventListener("online", () => checkForUpdate(registration));
         window.setInterval(() => {
           if (document.visibilityState === "visible" && navigator.onLine) checkForUpdate(registration);
         }, 5 * 60 * 1000);
-      } catch (error) {
-        console.warn("No se pudo registrar el Service Worker.", error);
-      }
+      } catch (error) { console.warn("No se pudo registrar el Service Worker.", error); }
     }, { once: true });
   }
 

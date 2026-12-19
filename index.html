@@ -16,6 +16,16 @@
 </head>
 <body>
   <main class="app">
+    <section id="updateNotice" class="update-notice" role="status" aria-live="polite" hidden>
+      <div class="update-notice-copy">
+        <strong id="updateNoticeTitle">Nueva versión disponible</strong>
+        <p id="updateNoticeMessage">Hay una actualización de la aplicación lista para instalar.</p>
+      </div>
+      <div class="update-notice-actions">
+        <button id="updateNowButton" type="button" class="button primary">Actualizar ahora</button>
+        <button id="updateLaterButton" type="button" class="button secondary">Más tarde</button>
+      </div>
+    </section>
     <header class="top">
       <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><path d="M2.5 12h4l2.8-6.5 4.2 13 3.1-7h4.9"/></svg></div>
       <div class="heading">

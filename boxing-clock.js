@@ -167,7 +167,8 @@
   function playWorkStart() {
     stopSounds();
     const sequence = state.soundSequence;
-    playSound("start", 3, sequence);
+    // El WAV ya contiene las tres campanadas; reproducirlo una sola vez.
+    playSound("start", 1, sequence);
   }
 
   function playWorkEnd() {
