@@ -41,3 +41,683 @@
 
 .progress-list li.absent{background:#fff8eb;border-color:#f1d7a8;color:#76551b}.clock-actions #clockNextRound{min-height:44px}
 .progress-list li.absent .check{color:#76551b}
+
+/* Inicio compacto: acceso directo a las herramientas. */
+.home-menu{gap:0}
+.module-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.module-card{align-items:center;justify-content:center;text-align:center;padding:clamp(16px,3vw,24px);gap:12px;min-height:180px}
+.module-card-icon{width:48px;height:48px;margin:0;border-radius:14px;font-size:23px}
+.module-card h3{font-size:17px;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.module-card .button{min-height:44px;margin-top:auto}
+.app:has(#homeMenu:not([hidden])){max-width:760px;margin-top:clamp(12px,4vh,32px)}
+.app:has(#homeMenu:not([hidden])) .top{padding:4px 2px 18px;gap:12px}
+.app:has(#homeMenu:not([hidden])) .mark{width:44px;height:44px;border-radius:12px}
+.app:has(#homeMenu:not([hidden])) h1{font-size:clamp(21px,3vw,28px);letter-spacing:-.5px}
+@media(max-width:600px){
+  .app{width:calc(100% - 24px);margin:12px auto 20px}
+  .app:has(#homeMenu:not([hidden])) .top{padding-bottom:14px}
+  .module-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .module-card{padding:14px 10px;gap:10px;min-height:150px;border-radius:14px;box-shadow:0 4px 14px #203b5d08}
+  .module-card-icon{width:40px;height:40px;border-radius:11px;font-size:20px}
+  .module-card h3{font-size:15px;min-height:2.5em}
+  .module-card .button{padding:11px 8px;font-size:12px}
+}
+
+
+/* Inicio compacto: el nombre del módulo es el acceso interactivo. */
+.module-card{align-items:center;text-align:center;justify-content:center;gap:12px;padding:clamp(14px,3vw,24px);min-height:160px}
+.module-card-icon{margin:0}
+.module-title-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--navy);font:inherit;font-size:17px;font-weight:750;line-height:1.25;text-align:center;cursor:pointer}
+.module-title-button:hover{background:#eaf0fa;color:var(--blue)}
+.module-title-button:focus-visible{outline:3px solid #4778bd;outline-offset:2px}
+@media(max-width:600px){.app{margin-top:12px}.top{padding-bottom:16px}.mark{width:45px;height:45px}.heading h1{font-size:clamp(20px,5vw,26px)}.module-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.module-card{min-height:142px;padding:12px 8px;gap:8px;border-radius:14px}.module-card-icon{width:40px;height:40px;border-radius:11px;font-size:20px}.module-title-button{font-size:15px;padding:7px 4px;min-height:44px}}
+
+
+/* Pantalla principal: tarjetas de color como accesos directos. */
+#homeMenu .module-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#homeMenu .module-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0;min-height:178px;padding:22px 14px;border:0;border-radius:18px;color:#fff;font:inherit;font-weight:750;text-align:center;cursor:pointer;box-shadow:0 7px 18px #142b4a20;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+#homeMenu .module-card--circuitos{background:linear-gradient(145deg,#2f82df,#174c9e)}
+#homeMenu .module-card--temporizador{background:linear-gradient(145deg,#19b96b,#087d48)}
+#homeMenu .module-card:hover{filter:brightness(1.04);transform:translateY(-2px);box-shadow:0 10px 22px #142b4a28}
+#homeMenu .module-card:active{transform:translateY(0)}
+#homeMenu .module-card:focus-visible{outline:3px solid #142b4a;outline-offset:3px}
+#homeMenu .module-card-icon{width:54px;height:54px;padding:2px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin:0;color:#fff}
+#homeMenu .module-title{font-size:clamp(17px,2.4vw,22px);line-height:1.2}
+#homeMenu .module-arrow{position:absolute;right:14px;bottom:14px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.app:has(#homeMenu:not([hidden])) .mark{display:grid;place-items:center}
+.app:has(#homeMenu:not([hidden])) .mark svg{width:29px;height:29px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){
+ .app:has(#homeMenu:not([hidden])){width:calc(100% - 20px);margin:12px auto 20px}
+ .app:has(#homeMenu:not([hidden])) .top{gap:10px;padding:4px 0 16px}
+ .app:has(#homeMenu:not([hidden])) .mark{width:44px;height:44px;border-radius:12px}
+ .app:has(#homeMenu:not([hidden])) h1{font-size:clamp(20px,5vw,25px);line-height:1.15;letter-spacing:-.45px}
+ #homeMenu .module-cards{gap:10px}
+ #homeMenu .module-card{min-height:148px;padding:16px 8px;gap:12px;border-radius:15px}
+ #homeMenu .module-card-icon{width:43px;height:43px}
+ #homeMenu .module-title{font-size:15px}
+ #homeMenu .module-arrow{width:19px;height:19px;right:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){#homeMenu .module-card{transition:none}}
+
+
+/* Ajustes de consistencia visual: logotipo y accesos principales */
+.app .top .mark svg{display:block;width:29px;height:29px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#homeMenu .module-card--circuitos{background:#28527f}
+#homeMenu .module-card--temporizador{background:#28624f}
+#homeMenu .module-card{min-height:136px;padding:14px 12px;gap:8px;border-radius:15px;box-shadow:0 3px 10px #142b4a18}
+#homeMenu .module-card:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 12px #142b4a20}
+#homeMenu .module-card-icon{width:38px;height:38px;padding:0;background:transparent;border:0;border-radius:0;color:#fff;stroke:currentColor;stroke-width:1.8}
+#homeMenu .module-title{font-size:clamp(15px,2vw,19px)}
+#homeMenu .module-arrow{right:10px;bottom:9px;width:19px;height:19px}
+@media(max-width:600px){
+ #homeMenu .module-card{min-height:118px;padding:11px 7px;gap:7px;border-radius:12px}
+ #homeMenu .module-card-icon{width:32px;height:32px}
+ #homeMenu .module-title{font-size:14px}
+ #homeMenu .module-arrow{right:6px;bottom:6px;width:16px;height:16px}
+ .app .top .mark svg{width:26px;height:26px}
+}
+
+
+/* Temporizador: tiempo protagonista y fondo según la fase actual. */
+#boxingModule{padding:clamp(14px,2.4vw,26px)}
+#boxingModule .module-toolbar{margin-bottom:12px}
+#boxingModule .section-title{align-items:center;margin-bottom:12px}
+#boxingModule .section-title .number{display:none}
+#boxingModule .section-title h2{font-size:clamp(22px,3vw,28px)}
+#boxingModule .section-title p{display:none}
+#boxingModule .clock-settings{gap:10px;margin:12px 0}
+#boxingModule .clock-settings label{gap:5px;font-size:12px}
+#boxingModule .clock-settings input{padding:9px 10px;border-radius:9px;background:#fff;font-size:16px;font-weight:700}
+#boxingModule .clock-face{margin:12px 0;padding:clamp(18px,4vw,32px) 12px;border-radius:18px;border:1px solid #d7e0eb;background:#f8fafc;color:var(--navy);transition:background-color .18s,border-color .18s,color .18s;}
+#boxingModule .clock-phase-placeholder{display:none}
+#boxingModule #clockPhase{display:inline-block;margin:0 0 8px;padding:7px 13px;border-radius:999px;background:#e4ebf4;color:#294766;font-size:12px;letter-spacing:.8px;font-weight:800}
+#boxingModule .clock-time{font-size:clamp(4.2rem,16vw,8.5rem);line-height:.95;letter-spacing:-.055em;font-weight:850;margin:5px 0 12px;color:inherit;font-variant-numeric:tabular-nums}
+#boxingModule .clock-round{font-size:clamp(15px,2vw,19px);color:inherit;opacity:.82}
+#boxingModule .clock-face:has(#clockPhase.clock-phase--work){background:#dcefe2;border-color:#a8cfb5;color:#164a32}
+#boxingModule .clock-face:has(#clockPhase.clock-phase--work) #clockPhase{background:#b9dec6;color:#164a32}
+#boxingModule .clock-face:has(#clockPhase.clock-phase--rest){background:#dcebf8;border-color:#b2cfe8;color:#173e62}
+#boxingModule .clock-face:has(#clockPhase.clock-phase--rest) #clockPhase{background:#c2dcf2;color:#173e62}
+#boxingModule .clock-face:has(#clockPhase.clock-phase--prep){background:#e8edf4;border-color:#cbd7e5;color:#173451}
+#boxingModule .clock-face:has(#clockPhase.clock-phase--paused){background:#f4edda;border-color:#e6d5a5;color:#6b4d12}
+#boxingModule .clock-face:has(#clockPhase.clock-phase--finished){background:#e4eee8;border-color:#c3d9cb;color:#164a32}
+#boxingModule .clock-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+#boxingModule .clock-actions button{min-width:0;min-height:42px;padding:10px 12px;font-size:13px;border-radius:10px}
+#boxingModule .clock-actions #clockStart{background:#367b59;color:#fff}
+#boxingModule .clock-actions #clockStart:hover{background:#2d684b}
+#boxingModule .clock-actions #clockRestart{background:#edf1f6;color:#29415e}
+#boxingModule .clock-actions #clockNextRound{white-space:normal}
+#boxingModule .hint{font-size:11px;margin-top:10px}
+@media(max-width:600px){
+ #boxingModule{padding:12px}
+ #boxingModule .module-toolbar{margin-bottom:10px}
+ #boxingModule .module-toolbar .button{padding:9px 11px;font-size:12px}
+ #boxingModule .clock-settings{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+ #boxingModule .clock-settings label{font-size:11px;gap:4px}
+ #boxingModule .clock-settings input{padding:9px 5px;font-size:15px;text-align:center}
+ #boxingModule .clock-face{padding:22px 8px;margin:10px 0;border-radius:15px}
+ #boxingModule #clockPhase{font-size:10px;padding:6px 10px;margin-bottom:7px}
+ #boxingModule .clock-time{font-size:clamp(4rem,20vw,6.3rem);margin:7px 0 10px}
+ #boxingModule .clock-round{font-size:15px}
+ #boxingModule .clock-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #boxingModule .clock-actions button{padding:10px 5px;font-size:12px;min-height:42px}
+ #boxingModule .clock-actions #clockStart{grid-column:1/-1}
+ #boxingModule .clock-actions #clockNextRound{white-space:normal}
+ #boxingModule .hint{line-height:1.4}
+}
+@media(max-height:700px) and (max-width:600px){
+ #boxingModule .clock-face{padding:14px 8px}
+ #boxingModule .clock-time{font-size:clamp(3.4rem,17vw,5.2rem)}
+ #boxingModule .clock-actions button{min-height:38px}
+ #boxingModule .hint{margin-top:7px}
+}
+
+
+/* Controles del temporizador: iconos consistentes y distribución compacta. */
+#boxingModule .clock-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#boxingModule .clock-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:9px 10px;font-size:13px;line-height:1.15;border-radius:10px}
+#boxingModule .clock-actions button[hidden]{display:none!important}
+#boxingModule .clock-actions #clockStart{grid-column:1/-1;background:#367b59;color:#fff}
+#boxingModule .clock-actions #clockStart:hover{background:#2d684b}
+#boxingModule .clock-actions #clockRestart{background:#edf1f6;color:#29415e}
+#boxingModule .clock-button-icon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#boxingModule #clockStart .clock-button-icon{fill:currentColor;stroke:none;width:17px;height:17px}
+#boxingModule .clock-actions button:focus-visible{outline:3px solid #4778bd;outline-offset:2px}
+@media(max-width:600px){
+ #boxingModule .clock-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #boxingModule .clock-actions button{flex-direction:column;gap:4px;min-height:58px;padding:7px 4px;font-size:11px;border-radius:9px}
+ #boxingModule .clock-actions #clockStart{flex-direction:row;min-height:42px;font-size:13px}
+ #boxingModule .clock-button-icon{width:18px;height:18px}
+ #boxingModule .clock-actions #clockNextRound{white-space:normal}
+}
+
+
+/* Ajustes de distribución solicitados: textos centrados y retorno al menú al final. */
+#boxingModule .section-title{justify-content:center;text-align:center;margin:4px 0 14px}
+#boxingModule .section-title>div{width:100%;text-align:center}
+#boxingModule .section-title h2{text-align:center;margin-left:auto;margin-right:auto}
+#boxingModule .clock-settings label{text-align:center;align-items:stretch}
+#boxingModule .clock-settings label input{text-align:center}
+#boxingModule .clock-face{text-align:center}
+#boxingModule .clock-phase,#boxingModule .clock-time,#boxingModule .clock-round{text-align:center}
+#boxingModule .module-toolbar--bottom{display:flex;justify-content:center;margin:14px 0 0}
+#boxingModule .module-toolbar--bottom .button{min-width:150px}
+#boxingModule .clock-actions button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55)}
+
+/* Mensajes del temporizador disponibles para lectores de pantalla, sin texto explicativo visible. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+
+/* Pantalla completa del temporizador: controles por icono y orientación conmutables. */
+#boxingModule .clock-face{position:relative}
+#boxingModule .clock-fullscreen-open{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:34px;height:34px;padding:7px;border:1px solid #c7d4e3;border-radius:9px;background:#eef3f8;color:#173451;cursor:pointer}
+#boxingModule .clock-fullscreen-open svg,#clockFullscreen svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clock-fullscreen[hidden]{display:none!important}
+.clock-fullscreen{position:fixed;inset:0;z-index:9999;background:#f2f5f9;color:#142b4a;display:grid;place-items:center;padding:0;overflow:hidden}
+.clock-fullscreen:fullscreen{width:100%;height:100%;background:#f2f5f9}
+.clock-fullscreen-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.5vh,24px);padding:clamp(16px,4vw,42px);background:#f2f5f9;overflow:hidden}
+.clock-fullscreen-face-host{width:100%;max-width:1100px;display:flex;justify-content:center}
+.clock-fullscreen-face-host #clockFace{width:100%;max-width:1100px;min-height:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(18px,4vh,44px) 16px;border-radius:22px}
+.clock-fullscreen-face-host #clockPhase{font-size:clamp(12px,2.1vmin,20px);margin-bottom:clamp(8px,2vh,18px)}
+.clock-fullscreen-face-host #clockTime{font-size:clamp(6rem,25vmin,22rem);line-height:.9;margin:clamp(8px,2vh,20px) 0;letter-spacing:-.055em}
+.clock-fullscreen-face-host #clockRound{font-size:clamp(18px,3vmin,30px);margin:0}
+.clock-fullscreen-controls{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,32px)}
+.clock-fullscreen-controls button{width:clamp(54px,9vmin,86px);height:clamp(54px,9vmin,86px);min-height:0;padding:clamp(13px,2.5vmin,22px);border-radius:50%;display:grid;place-items:center;background:#dce5ef;color:#142b4a;border:1px solid #c5d2e1;box-shadow:0 3px 12px #142b4a16}
+.clock-fullscreen-controls button svg{width:100%;height:100%}
+.clock-fullscreen-controls button:disabled{opacity:.38;cursor:not-allowed}
+.clock-fullscreen-controls #clockRestart{background:#e5ebf2;color:#142b4a}
+.clock-fullscreen-control{position:absolute;top:clamp(12px,2.5vmin,26px);width:42px;height:42px;padding:10px;border-radius:12px;background:#e3eaf2;color:#142b4a;border:1px solid #c5d2e1;display:grid;place-items:center;z-index:2}
+#clockFullscreenClose{right:clamp(12px,2.5vmin,26px)}
+#clockOrientationToggle{left:clamp(12px,2.5vmin,26px)}
+.clock-fullscreen-stage--portrait{width:100vw;height:100dvh}
+.clock-fullscreen-stage--landscape{width:100vw;height:100dvh}
+@media(orientation:portrait){.clock-fullscreen-stage--landscape{position:absolute;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:center center}}
+@media(orientation:landscape){.clock-fullscreen-stage--portrait{position:absolute;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:center center}}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockFace{flex-direction:row;gap:clamp(16px,3vw,40px);padding:clamp(14px,3vh,30px)}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockPhase{position:absolute;top:12px;left:16px}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{font-size:clamp(5rem,22vmin,18rem);margin:0}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockRound{font-size:clamp(16px,2.8vmin,26px)}
+.clock-fullscreen-stage--landscape .clock-fullscreen-controls{gap:clamp(10px,2vw,24px)}
+@media(max-height:500px){.clock-fullscreen-stage{gap:8px;padding:12px}.clock-fullscreen-face-host #clockFace{padding:12px}.clock-fullscreen-face-host #clockTime{font-size:clamp(4rem,24vmin,11rem)}.clock-fullscreen-controls button{width:48px;height:48px;padding:12px}.clock-fullscreen-control{width:34px;height:34px;padding:8px}}
+.clock-fullscreen-controls button span{display:none}
+.clock-fullscreen-face-host #clockFace:has(#clockPhase.clock-phase--work){background:#dcefe2;border-color:#a8cfb5;color:#164a32}
+.clock-fullscreen-face-host #clockFace:has(#clockPhase.clock-phase--work) #clockPhase{background:#b9dec6;color:#164a32}
+.clock-fullscreen-face-host #clockFace:has(#clockPhase.clock-phase--rest){background:#dcebf8;border-color:#b2cfe8;color:#173e62}
+.clock-fullscreen-face-host #clockFace:has(#clockPhase.clock-phase--rest) #clockPhase{background:#c2dcf2;color:#173e62}
+.clock-fullscreen-face-host #clockFace:has(#clockPhase.clock-phase--prep){background:#e8edf4;border-color:#cbd7e5;color:#173451}
+.clock-fullscreen-face-host #clockFace:has(#clockPhase.clock-phase--paused){background:#f4edda;border-color:#e6d5a5;color:#6b4d12}
+.clock-fullscreen-face-host #clockFace:has(#clockPhase.clock-phase--finished){background:#e4eee8;border-color:#c3d9cb;color:#164a32}
+.clock-fullscreen-face-host #clockPhase{display:inline-block;padding:7px 13px;border-radius:999px;background:#e4ebf4;color:#294766;font-weight:800;letter-spacing:.8px}
+
+
+/* V6: pantalla completa contenida en el viewport, sin el botón de expandir dentro del reloj. */
+.clock-fullscreen-stage{
+  box-sizing:border-box;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-width:0;
+  min-height:0;
+  gap:clamp(8px,2vh,20px);
+  padding:clamp(8px,2.2vmin,24px);
+}
+.clock-fullscreen-face-host{
+  flex:1 1 auto;
+  min-height:0;
+  min-width:0;
+  width:100%;
+  max-width:none;
+  align-items:stretch;
+}
+.clock-fullscreen-face-host #clockFace{
+  box-sizing:border-box;
+  flex:1 1 auto;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  min-height:0;
+  height:100%;
+  padding:clamp(8px,2vh,24px);
+  overflow:hidden;
+}
+.clock-fullscreen-face-host #clockFullscreenOpen{display:none!important}
+.clock-fullscreen-face-host #clockPhase{font-size:clamp(10px,2vmin,18px);margin:0 0 clamp(4px,1vh,12px)}
+.clock-fullscreen-face-host #clockTime{
+  max-width:100%;
+  font-size:clamp(3.5rem,22vmin,19rem);
+  line-height:.88;
+  overflow-wrap:normal;
+  white-space:nowrap;
+  margin:clamp(4px,1vh,12px) 0;
+}
+.clock-fullscreen-face-host #clockRound{font-size:clamp(14px,2.6vmin,26px)}
+.clock-fullscreen-controls{
+  flex:0 0 auto;
+  max-width:100%;
+  gap:clamp(8px,2vw,20px);
+  padding-bottom:max(0px, env(safe-area-inset-bottom));
+}
+.clock-fullscreen-controls button{
+  flex:0 1 clamp(44px,8vmin,68px);
+  width:clamp(44px,8vmin,68px);
+  height:clamp(44px,8vmin,68px);
+  min-width:0;
+  min-height:0;
+  padding:clamp(9px,1.6vmin,15px);
+}
+.clock-fullscreen-controls button span{display:none!important}
+.clock-fullscreen-control{width:36px;height:36px;padding:8px;top:max(8px,env(safe-area-inset-top))}
+#clockFullscreenClose{right:max(8px,env(safe-area-inset-right))}
+#clockOrientationToggle{left:max(8px,env(safe-area-inset-left))}
+.clock-fullscreen-stage--portrait{
+  flex-direction:column;
+}
+.clock-fullscreen-stage--portrait .clock-fullscreen-face-host #clockFace{
+  flex-direction:column;
+  justify-content:center;
+}
+.clock-fullscreen-stage--landscape{
+  flex-direction:row;
+  justify-content:center;
+  align-items:stretch;
+}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host{
+  flex:1 1 auto;
+  width:auto;
+  height:100%;
+}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockFace{
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(4px,1.2vw,16px);
+  padding:clamp(8px,2vw,22px);
+}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockPhase{
+  position:static;
+  margin:0;
+}
+.clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{
+  font-size:clamp(3rem,19vmin,13rem);
+}
+.clock-fullscreen-stage--landscape .clock-fullscreen-controls{
+  flex:0 0 auto;
+  flex-direction:column;
+  align-self:center;
+  gap:clamp(6px,1.5vh,14px);
+}
+.clock-fullscreen-stage--landscape .clock-fullscreen-controls button{
+  flex:0 0 clamp(40px,7vmin,60px);
+  width:clamp(40px,7vmin,60px);
+  height:clamp(40px,7vmin,60px);
+}
+@media(max-width:420px){
+  .clock-fullscreen-stage{padding:8px;gap:8px}
+  .clock-fullscreen-face-host #clockFace{border-radius:14px}
+  .clock-fullscreen-controls{gap:8px}
+  .clock-fullscreen-controls button{width:46px;height:46px;flex-basis:46px;padding:10px}
+  .clock-fullscreen-stage--landscape .clock-fullscreen-controls button{width:40px;height:40px;flex-basis:40px;padding:8px}
+}
+@media(max-height:420px){
+  .clock-fullscreen-stage{padding:6px;gap:6px}
+  .clock-fullscreen-face-host #clockTime{font-size:clamp(2.6rem,19vmin,9rem)}
+  .clock-fullscreen-controls button{width:42px;height:42px;flex-basis:42px;padding:9px}
+  .clock-fullscreen-control{width:32px;height:32px;padding:7px}
+}
+
+
+/* V7: el color de fase cubre todo el viewport; todos los controles se mueven al modo fullscreen. */
+#clockFullscreen,
+#clockFullscreen .clock-fullscreen-stage{
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  min-width:0;
+  min-height:0;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+#clockFullscreen .clock-fullscreen-stage{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:clamp(8px,2vh,20px);
+  background:#f2f5f9;
+  color:#142b4a;
+}
+#clockFullscreen.clock-fullscreen-stage--work,
+#clockFullscreen .clock-fullscreen-stage--work{background:#dcefe2;color:#164a32}
+#clockFullscreen.clock-fullscreen-stage--rest,
+#clockFullscreen .clock-fullscreen-stage--rest{background:#dcebf8;color:#173e62}
+#clockFullscreen.clock-fullscreen-stage--prep,
+#clockFullscreen .clock-fullscreen-stage--prep,
+#clockFullscreen.clock-fullscreen-stage--idle{background:#e8edf4;color:#173451}
+#clockFullscreen .clock-fullscreen-stage--paused{background:#f4edda;color:#6b4d12}
+#clockFullscreen .clock-fullscreen-stage--finished{background:#e4eee8;color:#164a32}
+#clockFullscreen .clock-fullscreen-face-host{
+  flex:1 1 auto;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  min-height:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+}
+#clockFullscreen .clock-fullscreen-face-host #clockFace{
+  flex:1 1 auto;
+  width:100%;
+  height:100%;
+  max-width:none;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:clamp(12px,3vmin,36px);
+  box-sizing:border-box;
+  border:0;
+  border-radius:0;
+  background:transparent!important;
+  color:inherit;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(6px,1.5vh,16px);
+  overflow:hidden;
+}
+#clockFullscreen .clock-fullscreen-face-host #clockFullscreenOpen{display:none!important}
+#clockFullscreen .clock-fullscreen-face-host #clockPhase{margin:0;flex:0 0 auto}
+#clockFullscreen .clock-fullscreen-face-host #clockTime{
+  font-size:clamp(4rem,25vmin,22rem);
+  line-height:.88;
+  max-width:100%;
+  margin:clamp(4px,1vh,12px) 0;
+  white-space:nowrap;
+  letter-spacing:-.055em;
+  color:inherit;
+}
+#clockFullscreen .clock-fullscreen-face-host #clockRound{
+  margin:0;
+  font-size:clamp(14px,3vmin,30px);
+  color:inherit;
+}
+#clockFullscreen .clock-fullscreen-controls{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:nowrap;
+  width:100%;
+  max-width:100%;
+  gap:clamp(8px,2vw,22px);
+  padding:0 12px max(10px,env(safe-area-inset-bottom));
+  box-sizing:border-box;
+}
+#clockFullscreen .clock-fullscreen-controls button{
+  flex:0 1 clamp(42px,8vmin,68px);
+  width:clamp(42px,8vmin,68px);
+  height:clamp(42px,8vmin,68px);
+  min-width:0;
+  min-height:0;
+  padding:clamp(9px,1.5vmin,15px);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  box-sizing:border-box;
+}
+#clockFullscreen .clock-fullscreen-controls button span{display:none!important}
+#clockFullscreen .clock-fullscreen-controls button svg{width:100%;height:100%}
+#clockFullscreen .clock-fullscreen-controls button:disabled{opacity:.35}
+#clockFullscreen .clock-fullscreen-controls #clockStart{background:#347b5c;color:#fff;border-color:#347b5c}
+#clockFullscreen .clock-fullscreen-controls #clockPause,
+#clockFullscreen .clock-fullscreen-controls #clockResume,
+#clockFullscreen .clock-fullscreen-controls #clockNextRound,
+#clockFullscreen .clock-fullscreen-controls #clockRestart{background:#e3eaf2;color:#142b4a;border-color:#c5d2e1}
+#clockFullscreen .clock-fullscreen-control{position:absolute;z-index:5}
+#clockFullscreen #clockFullscreenClose{right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top))}
+#clockFullscreen #clockOrientationToggle{left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top))}
+#clockFullscreen .clock-fullscreen-stage--landscape{
+  flex-direction:column;
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockFace{
+  flex-direction:column;
+  gap:clamp(4px,1vh,12px);
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockPhase{
+  position:static;
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{
+  font-size:clamp(3rem,22vmin,15rem);
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-controls{
+  flex-direction:row;
+  width:100%;
+  padding-bottom:max(8px,env(safe-area-inset-bottom));
+}
+@media(max-width:420px){
+  #clockFullscreen .clock-fullscreen-controls{gap:8px;padding-left:8px;padding-right:8px}
+  #clockFullscreen .clock-fullscreen-controls button{width:44px;height:44px;flex-basis:44px;padding:9px}
+  #clockFullscreen .clock-fullscreen-face-host #clockTime{font-size:clamp(3.5rem,23vmin,12rem)}
+}
+@media(max-height:420px){
+  #clockFullscreen .clock-fullscreen-stage{gap:4px}
+  #clockFullscreen .clock-fullscreen-face-host #clockTime{font-size:clamp(2.7rem,19vmin,8rem);margin:2px 0}
+  #clockFullscreen .clock-fullscreen-controls{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+  #clockFullscreen .clock-fullscreen-controls button{width:40px;height:40px;flex-basis:40px;padding:8px}
+}
+
+
+/* V8: reloj y controles como un único grupo centrado, con prioridad al espacio útil. */
+#clockFullscreen .clock-fullscreen-stage{
+  justify-content:center;
+  align-items:center;
+  gap:clamp(6px,1.5vh,14px);
+  padding:clamp(8px,2vh,20px);
+  padding-top:max(42px,env(safe-area-inset-top));
+  padding-bottom:max(8px,env(safe-area-inset-bottom));
+}
+#clockFullscreen .clock-fullscreen-face-host{
+  flex:0 1 auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  align-self:stretch;
+}
+#clockFullscreen .clock-fullscreen-face-host #clockFace{
+  flex:0 1 auto;
+  height:auto;
+  min-height:0;
+  padding:clamp(4px,1vh,12px) clamp(8px,2vw,24px);
+  gap:clamp(4px,1vh,10px);
+}
+#clockFullscreen .clock-fullscreen-face-host #clockTime{
+  font-size:clamp(4rem,18vmin,18rem);
+  line-height:.9;
+  margin:2px 0;
+}
+#clockFullscreen .clock-fullscreen-face-host #clockPhase,
+#clockFullscreen .clock-fullscreen-face-host #clockRound{
+  flex:0 0 auto;
+}
+#clockFullscreen .clock-fullscreen-controls{
+  flex:0 0 auto;
+  width:auto;
+  max-width:100%;
+  margin:0 auto;
+  padding:0;
+  gap:clamp(8px,2vw,18px);
+  align-self:center;
+}
+#clockFullscreen .clock-fullscreen-controls button{
+  flex:0 0 clamp(44px,7vmin,64px);
+  width:clamp(44px,7vmin,64px);
+  height:clamp(44px,7vmin,64px);
+}
+#clockFullscreen .clock-fullscreen-stage--landscape{
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(4px,1.2vh,12px);
+  padding:clamp(6px,1.5vh,14px);
+  padding-top:max(42px,env(safe-area-inset-top));
+  padding-bottom:max(6px,env(safe-area-inset-bottom));
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host{
+  flex:0 1 auto;
+  width:100%;
+  height:auto;
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockFace{
+  flex:0 1 auto;
+  height:auto;
+  padding:2px clamp(6px,2vw,20px);
+  gap:clamp(3px,.8vh,8px);
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{
+  width:100%;
+  font-size:clamp(4rem,18vw,20rem);
+  line-height:.88;
+  margin:0;
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-controls{
+  flex-direction:row;
+  width:auto;
+  margin:0 auto;
+  padding:0;
+  gap:clamp(8px,2vw,18px);
+}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-controls button{
+  flex:0 0 clamp(44px,7vmin,64px);
+  width:clamp(44px,7vmin,64px);
+  height:clamp(44px,7vmin,64px);
+}
+@media(max-width:420px){
+  #clockFullscreen .clock-fullscreen-stage{gap:6px;padding-left:8px;padding-right:8px}
+  #clockFullscreen .clock-fullscreen-face-host #clockTime{font-size:clamp(3.5rem,19vmin,10rem)}
+  #clockFullscreen .clock-fullscreen-controls{gap:8px}
+  #clockFullscreen .clock-fullscreen-controls button{flex-basis:44px;width:44px;height:44px}
+  #clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{
+    font-size:clamp(4rem,18vw,12rem);
+  }
+}
+@media(max-height:420px){
+  #clockFullscreen .clock-fullscreen-stage{gap:3px;padding-top:36px;padding-bottom:4px}
+  #clockFullscreen .clock-fullscreen-face-host #clockTime{font-size:clamp(3rem,14vmin,8rem)}
+  #clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{
+    font-size:clamp(3.8rem,17vw,12rem);
+  }
+  #clockFullscreen .clock-fullscreen-controls button{flex-basis:40px;width:40px;height:40px}
+}
+
+
+/* V9: orientación automática por viewport; escritorio horizontal y móvil adaptable. */
+#clockOrientationToggle{display:none!important}
+#clockFullscreen .clock-fullscreen-stage{box-sizing:border-box; width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;}
+#clockFullscreen .clock-fullscreen-face-host{display:flex;min-width:0;min-height:0;align-items:center;justify-content:center;}
+#clockFullscreen .clock-fullscreen-face-host #clockFace{width:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden;}
+#clockFullscreen .clock-fullscreen-face-host #clockTime{max-width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center;}
+#clockFullscreen .clock-fullscreen-controls{display:flex;align-items:center;justify-content:center;align-content:center;flex-wrap:nowrap;min-width:0;}
+#clockFullscreen .clock-fullscreen-controls button{display:flex;align-items:center;justify-content:center;flex:0 0 clamp(44px,7vmin,64px);width:clamp(44px,7vmin,64px);height:clamp(44px,7vmin,64px);min-width:44px;min-height:44px;padding:10px;box-sizing:border-box;line-height:0;}
+#clockFullscreen .clock-fullscreen-controls button svg{display:block;flex:0 0 24px;width:24px;height:24px;max-width:100%;max-height:100%;margin:auto;overflow:visible;}
+#clockFullscreen .clock-fullscreen-controls button svg path,
+#clockFullscreen .clock-fullscreen-controls button svg rect,
+#clockFullscreen .clock-fullscreen-controls button svg circle,
+#clockFullscreen .clock-fullscreen-controls button svg line,
+#clockFullscreen .clock-fullscreen-controls button svg polyline{vector-effect:non-scaling-stroke;}
+#clockFullscreen .clock-fullscreen-stage--portrait{flex-direction:column;justify-content:center;gap:clamp(8px,2vh,18px);padding:clamp(8px,2vmin,20px);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));}
+#clockFullscreen .clock-fullscreen-stage--portrait .clock-fullscreen-face-host{flex:0 1 auto;width:100%;height:auto;}
+#clockFullscreen .clock-fullscreen-stage--portrait .clock-fullscreen-face-host #clockFace{height:auto;padding:clamp(6px,2vh,20px);gap:clamp(5px,1.5vh,14px);}
+#clockFullscreen .clock-fullscreen-stage--portrait .clock-fullscreen-face-host #clockTime{font-size:clamp(4.5rem,22vmin,18rem);line-height:.9;}
+#clockFullscreen .clock-fullscreen-stage--portrait .clock-fullscreen-controls{flex:0 0 auto;flex-direction:row;width:100%;max-width:100%;gap:clamp(8px,2vw,18px);}
+#clockFullscreen .clock-fullscreen-stage--landscape{flex-direction:row;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);padding:clamp(8px,2vmin,24px);}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host{flex:1 1 auto;width:auto;height:100%;max-width:none;}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockFace{height:100%;padding:clamp(4px,1.5vmin,18px);gap:clamp(4px,1.2vh,12px);}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{font-size:clamp(4rem,19vmin,19rem);line-height:.9;}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-controls{flex:0 0 auto;flex-direction:column;width:auto;max-width:25%;gap:clamp(8px,1.8vh,18px);}
+#clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-controls button{flex-basis:clamp(44px,8vmin,68px);width:clamp(44px,8vmin,68px);height:clamp(44px,8vmin,68px);}
+@media (hover:hover) and (pointer:fine){
+  #clockFullscreen .clock-fullscreen-stage{flex-direction:row!important;align-items:center;justify-content:center;gap:clamp(20px,4vw,56px);padding:clamp(16px,3vh,36px);}
+  #clockFullscreen .clock-fullscreen-face-host{flex:1 1 auto!important;width:auto!important;height:100%!important;max-width:none!important;}
+  #clockFullscreen .clock-fullscreen-face-host #clockFace{height:100%!important;}
+  #clockFullscreen .clock-fullscreen-face-host #clockTime{font-size:clamp(5rem,18vw,22rem)!important;}
+  #clockFullscreen .clock-fullscreen-controls{flex-direction:column!important;width:auto!important;max-width:20%;}
+}
+@media (max-width:520px) and (orientation:portrait){
+  #clockFullscreen .clock-fullscreen-stage--portrait .clock-fullscreen-face-host #clockTime{font-size:clamp(4rem,21vmin,10rem);}
+  #clockFullscreen .clock-fullscreen-controls{gap:clamp(6px,2vw,12px);}
+  #clockFullscreen .clock-fullscreen-controls button{flex-basis:44px;width:44px;height:44px;padding:9px;}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #clockFullscreen .clock-fullscreen-stage--landscape{gap:clamp(8px,2vw,20px);padding:clamp(4px,1vh,10px);}
+  #clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-face-host #clockTime{font-size:clamp(3.8rem,18vmin,10rem);}
+  #clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-controls{max-width:22%;gap:clamp(5px,1vh,10px);}
+  #clockFullscreen .clock-fullscreen-stage--landscape .clock-fullscreen-controls button{flex-basis:44px;width:44px;height:44px;}
+}
+
+
+/* V10: iconografía del temporizador normalizada; trazos limpios y centrado óptico. */
+#boxingModule .clock-button-icon,
+#clockFullscreen .clock-button-icon{
+  display:block;
+  width:22px;
+  height:22px;
+  min-width:22px;
+  min-height:22px;
+  flex:0 0 22px;
+  overflow:visible;
+  box-sizing:border-box;
+  margin:0;
+  align-self:center;
+  justify-self:center;
+  vertical-align:middle;
+}
+#boxingModule .clock-actions button,
+#clockFullscreen .clock-fullscreen-controls button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:8px;
+  line-height:1.2;
+}
+#boxingModule .clock-actions button .clock-button-icon,
+#clockFullscreen .clock-fullscreen-controls button .clock-button-icon{
+  transform:none;
+  position:static;
+}
+#boxingModule .clock-actions #clockStart .clock-button-icon{
+  width:20px;height:20px;min-width:20px;min-height:20px;flex-basis:20px;
+}
+#boxingModule .clock-actions #clockNextRound .clock-button-icon{
+  width:20px;height:20px;min-width:20px;min-height:20px;flex-basis:20px;
+}
+#clockFullscreen .clock-fullscreen-controls button{
+  display:grid;
+  place-items:center;
+  padding:0;
+  line-height:1;
+  overflow:visible;
+}
+#clockFullscreen .clock-fullscreen-controls button .clock-button-icon{
+  width:clamp(22px,4vmin,30px);
+  height:clamp(22px,4vmin,30px);
+  min-width:0;
+  min-height:0;
+  flex:0 0 auto;
+  margin:auto;
+}
+#clockFullscreen .clock-fullscreen-controls button svg path{
+  vector-effect:non-scaling-stroke;
+}
+#clockFullscreen .clock-fullscreen-controls button span{display:none!important}
+#boxingModule .clock-actions button:disabled .clock-button-icon,
+#clockFullscreen .clock-fullscreen-controls button:disabled .clock-button-icon{opacity:.9}
+@media(max-width:600px){
+  #boxingModule .clock-actions button{align-items:center;justify-content:center}
+  #boxingModule .clock-actions button .clock-button-icon{margin:0 auto}
+  #boxingModule .clock-actions #clockStart .clock-button-icon{width:19px;height:19px}
+  #clockFullscreen .clock-fullscreen-controls button .clock-button-icon{width:24px;height:24px}
+}

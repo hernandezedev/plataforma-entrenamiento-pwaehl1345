@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Plataforma de entrenamiento",
   "short_name": "Entrenamiento",
-  "description": "Registro local de entrenamientos y temporizador.",
+  "description": "Herramientas de circuitos y temporizador.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

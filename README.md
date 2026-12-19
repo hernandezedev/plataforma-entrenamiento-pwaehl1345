@@ -7,7 +7,7 @@ Esta carpeta contiene únicamente los archivos estáticos necesarios para public
 - La página publicada es accesible públicamente por Internet. No introduzcas nombres reales ni resultados personales durante las pruebas.
 - Los registros se almacenan localmente en el navegador del dispositivo. No se sincronizan con GitHub.
 - No contiene servidor PowerShell, respaldos de datos, claves ni archivos internos del proyecto.
-- Para desplegar cambios del shell, incrementa `CACHE_VERSION` en `service-worker.js`.
+- Para desplegar cambios del shell, incrementa `CACHE_VERSION` en `service-worker.js`. Las tres campanas del temporizador se sirven desde `sounds/` y se precargan en la caché offline (versión v11).
 
 ## Publicación
 

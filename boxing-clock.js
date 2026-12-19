@@ -2,9 +2,93 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const config = { rounds: 3, workSeconds: 180, restSeconds: 60 };
-  const state = { phase: "idle", round: 1, remainingMs: 180000, deadline: 0, timer: null, pausedPhase: null, audio: null };
+  const state = { phase: "idle", round: 1, remainingMs: 180000, deadline: 0, timer: null, pausedPhase: null, soundSequence: 0 };
   const PREP_SECONDS = 10;
   const PHASE_LABELS = { idle: "LISTO PARA COMENZAR", prep: "PREPÁRATE", work: "TRABAJO", rest: "DESCANSO", paused: "PAUSADO", finished: "FINALIZADO" };
+
+  const fullscreen = { open: false, orientation: "portrait", placeholders: new Map() };
+  const fullscreenElements = ["clockFace", "clockStart", "clockPause", "clockResume", "clockNextRound", "clockRestart"];
+  $("clockPause").setAttribute("aria-label", "Pausar");
+  $("clockResume").setAttribute("aria-label", "Reanudar");
+  $("clockRestart").setAttribute("aria-label", "Reiniciar");
+  $("clockNextRound").setAttribute("aria-label", "Siguiente fase");
+
+  function getAutomaticOrientation() {
+    const desktopPointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    return desktopPointer || window.innerWidth >= 768 || window.innerWidth > window.innerHeight ? "landscape" : "portrait";
+  }
+
+  function applyAutomaticOrientation() {
+    if (!fullscreen.open) return;
+    fullscreen.orientation = getAutomaticOrientation();
+    const stage = $("clockFullscreenStage");
+    stage.classList.toggle("clock-fullscreen-stage--landscape", fullscreen.orientation === "landscape");
+    stage.classList.toggle("clock-fullscreen-stage--portrait", fullscreen.orientation === "portrait");
+  }
+
+  function moveIntoFullscreen() {
+    const faceHost = $("clockFullscreenFaceHost");
+    const controlsHost = $("clockFullscreenControls");
+    for (const id of fullscreenElements) {
+      const element = $(id);
+      if (!fullscreen.placeholders.has(id)) {
+        const marker = document.createComment(`placeholder-${id}`);
+        element.parentNode.insertBefore(marker, element);
+        fullscreen.placeholders.set(id, marker);
+      }
+      (id === "clockFace" ? faceHost : controlsHost).appendChild(element);
+    }
+    $("clockFullscreen").hidden = false;
+    $("clockFullscreenStage").classList.toggle("clock-fullscreen-stage--landscape", fullscreen.orientation === "landscape");
+    $("clockFullscreenStage").classList.toggle("clock-fullscreen-stage--portrait", fullscreen.orientation === "portrait");
+    $("clockOrientationToggle").setAttribute("aria-label", `Cambiar orientación a ${fullscreen.orientation === "portrait" ? "horizontal" : "vertical"}`);
+    fullscreen.open = true;
+    render();
+  }
+
+  function restoreFromFullscreen() {
+    if (!fullscreen.open) return;
+    for (const id of fullscreenElements) {
+      const marker = fullscreen.placeholders.get(id);
+      const element = $(id);
+      if (marker && marker.parentNode) marker.parentNode.insertBefore(element, marker);
+      if (marker && marker.parentNode) marker.parentNode.removeChild(marker);
+      fullscreen.placeholders.delete(id);
+    }
+    $("clockFullscreen").hidden = true;
+    fullscreen.open = false;
+    render();
+  }
+
+  async function openFullscreen() {
+    if (fullscreen.open) return;
+    // En escritorio se prioriza horizontal; en móvil se adapta a la orientación real del viewport.
+    fullscreen.orientation = getAutomaticOrientation();
+    const stage = $("clockFullscreenStage");
+    stage.classList.toggle("clock-fullscreen-stage--landscape", fullscreen.orientation === "landscape");
+    stage.classList.toggle("clock-fullscreen-stage--portrait", fullscreen.orientation === "portrait");
+    moveIntoFullscreen();
+    try {
+      const overlay = $("clockFullscreen");
+      if (overlay.requestFullscreen) await overlay.requestFullscreen();
+    } catch (_) { /* El overlay adaptable sigue funcionando si Fullscreen API no está disponible. */ }
+  }
+
+  async function closeFullscreen() {
+    if (document.fullscreenElement === $("clockFullscreen") && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch (_) { /* Restaurar igualmente la interfaz. */ }
+    }
+    restoreFromFullscreen();
+  }
+
+  function toggleOrientation() {
+    fullscreen.orientation = fullscreen.orientation === "portrait" ? "landscape" : "portrait";
+    const stage = $("clockFullscreenStage");
+    stage.classList.toggle("clock-fullscreen-stage--landscape", fullscreen.orientation === "landscape");
+    stage.classList.toggle("clock-fullscreen-stage--portrait", fullscreen.orientation === "portrait");
+    $("clockOrientationToggle").setAttribute("aria-label", `Cambiar orientación a ${fullscreen.orientation === "portrait" ? "horizontal" : "vertical"}`);
+    $("clockOrientationToggle").title = `Cambiar a orientación ${fullscreen.orientation === "portrait" ? "horizontal" : "vertical"}`;
+  }
 
   function readConfig() {
     const rounds = Number($("roundCount").value);
@@ -24,35 +108,62 @@
     return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
   }
 
-  function ring(frequency = 880, duration = 0.32) {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!state.audio) state.audio = new AudioCtx();
-      if (state.audio.state === "suspended") state.audio.resume();
-      const oscillator = state.audio.createOscillator();
-      const gain = state.audio.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.0001, state.audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.22, state.audio.currentTime + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, state.audio.currentTime + duration);
-      oscillator.connect(gain); gain.connect(state.audio.destination);
-      oscillator.start(); oscillator.stop(state.audio.currentTime + duration + 0.03);
-    } catch (_) {
-      $("clockMessage").textContent = "El navegador no permitió reproducir el aviso sonoro. Mantén la aplicación abierta y revisa los permisos de audio del navegador.";
-    }
+  const SOUND_FILES = {
+    start: "sounds/campana-inicio.wav",
+    end: "sounds/campana-fin-asalto.wav",
+    warning: "sounds/campana-aviso-doble.wav"
+  };
+
+  function playSound(kind) {
+    if (typeof Audio === "undefined" || !SOUND_FILES[kind]) return Promise.resolve();
+    return new Promise(resolve => {
+      let settled = false;
+      const finishPlayback = (failed = false) => {
+        if (settled) return;
+        settled = true;
+        if (failed) $("clockMessage").textContent = "No se pudo reproducir la campana. Comprueba el audio del dispositivo y vuelve a iniciar el temporizador.";
+        resolve();
+      };
+      try {
+        const audio = new Audio(SOUND_FILES[kind]);
+        audio.preload = "auto";
+        audio.addEventListener("ended", () => finishPlayback(), { once: true });
+        audio.addEventListener("error", () => finishPlayback(true), { once: true });
+        const playback = audio.play();
+        if (playback && typeof playback.catch === "function") playback.catch(() => finishPlayback(true));
+      } catch (_) {
+        finishPlayback(true);
+      }
+    });
+  }
+
+  function playEndAndNotice(hasRest) {
+    const sequence = ++state.soundSequence;
+    playSound("end").then(() => {
+      if (state.soundSequence !== sequence) return;
+      return playSound(hasRest ? "warning" : "start");
+    });
   }
 
   function render() {
     const remaining = state.phase === "paused" ? state.remainingMs :
       ["prep", "work", "rest"].includes(state.phase) ? Math.max(0, state.deadline - Date.now()) : state.remainingMs;
     $("clockPhase").textContent = PHASE_LABELS[state.phase] || PHASE_LABELS.idle;
+    const phaseElement = $("clockPhase");
+    phaseElement.classList.remove("clock-phase--prep", "clock-phase--work", "clock-phase--rest", "clock-phase--paused", "clock-phase--finished", "clock-phase--idle");
+    phaseElement.classList.add(`clock-phase--${state.phase}`);
+    const fullscreenStage = $("clockFullscreenStage");
+    for (const phase of ["prep", "work", "rest", "paused", "finished", "idle"]) {
+      fullscreenStage.classList.toggle(`clock-fullscreen-stage--${phase}`, state.phase === phase);
+    }
     $("clockTime").textContent = mmss(remaining);
     $("clockRound").textContent = state.phase === "finished" ? `${config.rounds} asaltos completados` : `Asalto ${Math.min(state.round, config.rounds)} de ${config.rounds}`;
     $("clockStart").disabled = !["idle", "finished"].includes(state.phase);
     $("clockPause").disabled = !["prep", "work", "rest"].includes(state.phase);
     $("clockResume").disabled = state.phase !== "paused";
+    // Pausar permanece visible desde el inicio; solo se habilita durante una fase activa.
+    $("clockPause").hidden = false;
+    $("clockResume").hidden = state.phase !== "paused" && !fullscreen.open;
     $("clockNextRound").disabled = !["prep", "work", "rest"].includes(state.phase);
     for (const id of ["roundCount", "workMinutes", "restMinutes"]) $(id).disabled = !["idle", "finished"].includes(state.phase);
   }
@@ -72,26 +183,27 @@
   function finish() {
     stopTick();
     state.phase = "finished";
+    state.soundSequence += 1;
     state.remainingMs = 0;
     state.pausedPhase = null;
-    ring(660, 0.65);
+    playSound("end");
     $("clockMessage").textContent = "Entrenamiento finalizado.";
     render();
   }
 
   function transition(now) {
     if (state.phase === "prep") {
-      ring(880, 0.28);
+      playSound("start");
       beginPhase("work", config.workSeconds);
     } else if (state.phase === "work") {
-      ring(660, 0.4);
       if (state.round >= config.rounds) { finish(); return; }
+      playEndAndNotice(config.restSeconds > 0);
       if (config.restSeconds === 0) {
         state.round += 1;
         beginPhase("work", config.workSeconds);
       } else beginPhase("rest", config.restSeconds);
     } else if (state.phase === "rest") {
-      ring(880, 0.28);
+      playSound("start");
       state.round += 1;
       beginPhase("work", config.workSeconds);
     }
@@ -116,28 +228,34 @@
     $("clockError").textContent = error;
     if (error) return;
     stopTick();
+    state.soundSequence += 1;
     state.round = 1;
-    // Construct/resume audio in direct response to the user's click.
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx && !state.audio) state.audio = new AudioCtx();
-      if (state.audio && state.audio.state === "suspended") state.audio.resume();
-    } catch (_) { /* render and timer remain usable without audio */ }
     $("clockMessage").textContent = "Cuenta previa de 10 segundos.";
     beginPhase("prep", PREP_SECONDS);
     state.timer = setInterval(tick, 100);
   }
 
-  function skipToNextRound() {
+  function nextPhase() {
     if (!["prep", "work", "rest"].includes(state.phase)) return;
-    if (state.round >= config.rounds) {
-      finish();
-      $("clockMessage").textContent = "Último asalto omitido. Temporizador finalizado.";
+    if (state.phase === "prep") {
+      playSound("start");
+      beginPhase("work", config.workSeconds);
       return;
     }
+    if (state.phase === "work") {
+      if (state.round >= config.rounds) { finish(); return; }
+      playEndAndNotice(config.restSeconds > 0);
+      if (config.restSeconds > 0) {
+        beginPhase("rest", config.restSeconds);
+      } else {
+        state.round += 1;
+        beginPhase("work", config.workSeconds);
+      }
+      return;
+    }
+    // Desde descanso, pasar al trabajo del siguiente asalto.
+    playSound("start");
     state.round += 1;
-    ring(880, 0.28);
-    $("clockMessage").textContent = "Se omitió el resto de la fase actual. Comienza el siguiente asalto.";
     beginPhase("work", config.workSeconds);
   }
 
@@ -160,6 +278,7 @@
 
   function restart() {
     stopTick();
+    state.soundSequence += 1;
     const error = readConfig();
     $("clockError").textContent = error;
     if (error) { state.phase = "idle"; state.round = 1; state.remainingMs = config.workSeconds * 1000; render(); return; }
@@ -173,12 +292,23 @@
   $("clockPause").addEventListener("click", pause);
   $("clockResume").addEventListener("click", resume);
   $("clockRestart").addEventListener("click", restart);
-  $("clockNextRound").addEventListener("click", skipToNextRound);
+  $("clockNextRound").addEventListener("click", nextPhase);
   for (const id of ["roundCount", "workMinutes", "restMinutes"]) $(id).addEventListener("change", () => {
     if (!["idle", "finished"].includes(state.phase)) return;
     const error = readConfig(); $("clockError").textContent = error;
     if (!error) restart();
   });
+  $("clockFullscreenOpen").addEventListener("click", openFullscreen);
+  $("clockFullscreenClose").addEventListener("click", closeFullscreen);
+  window.addEventListener?.("resize", applyAutomaticOrientation, { passive: true });
+  window.addEventListener?.("orientationchange", applyAutomaticOrientation, { passive: true });
+  document.addEventListener("fullscreenchange", () => {
+    if (fullscreen.open && document.fullscreenElement !== $("clockFullscreen")) restoreFromFullscreen();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && fullscreen.open && !document.fullscreenElement) restoreFromFullscreen();
+  });
+
   readConfig();
   state.remainingMs = config.workSeconds * 1000;
   render();

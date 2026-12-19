@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "plataforma-entrenamiento-shell-";
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v11";
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const SHELL_FILES = [
@@ -14,7 +14,10 @@ const SHELL_FILES = [
   "manifest.json",
   "icons/icon-180.png",
   "icons/icon-192.png",
-  "icons/icon-512.png"
+  "icons/icon-512.png",
+  "sounds/campana-inicio.wav",
+  "sounds/campana-fin-asalto.wav",
+  "sounds/campana-aviso-doble.wav"
 ];
 
 function scopedUrl(path) {
