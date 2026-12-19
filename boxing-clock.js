@@ -114,9 +114,10 @@
     warning: "sounds/campana-aviso-doble.wav"
   };
 
-  function playSound(kind) {
-    if (typeof Audio === "undefined" || !SOUND_FILES[kind]) return Promise.resolve();
-    return new Promise(resolve => {
+  function playSound(kind, repetitions = 1) {
+    if (typeof Audio === "undefined" || !SOUND_FILES[kind] || repetitions < 1) return Promise.resolve();
+    // Reproducir secuencialmente para que las tres señales de inicio no se solapen.
+    const playOne = () => new Promise(resolve => {
       let settled = false;
       const finishPlayback = (failed = false) => {
         if (settled) return;
@@ -131,18 +132,26 @@
         audio.addEventListener("error", () => finishPlayback(true), { once: true });
         const playback = audio.play();
         if (playback && typeof playback.catch === "function") playback.catch(() => finishPlayback(true));
-      } catch (_) {
-        finishPlayback(true);
-      }
+      } catch (_) { finishPlayback(true); }
+    });
+    let chain = Promise.resolve();
+    for (let i = 0; i < repetitions; i++) chain = chain.then(playOne);
+    return chain;
+  }
+
+  // Regla única para todas las vistas y controles: trabajo empieza con 3 golpes,
+  // trabajo termina con 2 golpes. No hay señales al entrar ni durante el descanso.
+  function playWorkStart() {
+    const sequence = ++state.soundSequence;
+    playSound("start", 3).then(() => {
+      if (state.soundSequence !== sequence) return;
     });
   }
 
-  function playEndAndNotice(hasRest) {
-    const sequence = ++state.soundSequence;
-    playSound("end").then(() => {
-      if (state.soundSequence !== sequence) return;
-      return playSound(hasRest ? "warning" : "start");
-    });
+  function playWorkEnd() {
+    state.soundSequence += 1;
+    // El archivo de aviso contiene exactamente dos golpes.
+    playSound("warning");
   }
 
   function render() {
@@ -187,24 +196,24 @@
     state.soundSequence += 1;
     state.remainingMs = 0;
     state.pausedPhase = null;
-    playSound("end");
+    playWorkEnd();
     $("clockMessage").textContent = "Entrenamiento finalizado.";
     render();
   }
 
   function transition(now) {
     if (state.phase === "prep") {
-      playSound("start");
+      playWorkStart();
       beginPhase("work", config.workSeconds);
     } else if (state.phase === "work") {
       if (state.round >= config.rounds) { finish(); return; }
-      playEndAndNotice(config.restSeconds > 0);
+      playWorkEnd();
       if (config.restSeconds === 0) {
         state.round += 1;
         beginPhase("work", config.workSeconds);
       } else beginPhase("rest", config.restSeconds);
     } else if (state.phase === "rest") {
-      playSound("start");
+      playWorkStart();
       state.round += 1;
       beginPhase("work", config.workSeconds);
     }
@@ -239,13 +248,13 @@
   function nextPhase() {
     if (!["prep", "work", "rest"].includes(state.phase)) return;
     if (state.phase === "prep") {
-      playSound("start");
+      playWorkStart();
       beginPhase("work", config.workSeconds);
       return;
     }
     if (state.phase === "work") {
       if (state.round >= config.rounds) { finish(); return; }
-      playEndAndNotice(config.restSeconds > 0);
+      playWorkEnd();
       if (config.restSeconds > 0) {
         beginPhase("rest", config.restSeconds);
       } else {
@@ -255,7 +264,7 @@
       return;
     }
     // Desde descanso, pasar al trabajo del siguiente asalto.
-    playSound("start");
+    playWorkStart();
     state.round += 1;
     beginPhase("work", config.workSeconds);
   }

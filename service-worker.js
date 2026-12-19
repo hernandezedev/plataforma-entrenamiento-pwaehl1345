@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "plataforma-entrenamiento-shell-";
-const CACHE_VERSION = "v12";
+const CACHE_VERSION = "v14";
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const SHELL_FILES = [
