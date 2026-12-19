@@ -146,6 +146,7 @@
   }
 
   function render() {
+    if (typeof CustomEvent === "function") window.dispatchEvent?.(new CustomEvent("boxing-clock-state", { detail: { phase: state.phase } }));
     const remaining = state.phase === "paused" ? state.remainingMs :
       ["prep", "work", "rest"].includes(state.phase) ? Math.max(0, state.deadline - Date.now()) : state.remainingMs;
     $("clockPhase").textContent = PHASE_LABELS[state.phase] || PHASE_LABELS.idle;

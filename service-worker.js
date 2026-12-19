@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "plataforma-entrenamiento-shell-";
-const CACHE_VERSION = "v11";
+const CACHE_VERSION = "v12";
 const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 
 const SHELL_FILES = [
@@ -32,7 +32,8 @@ self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(SHELL_FILES.map(scopedUrl));
-    // No forzar la activación: la versión nueva espera a que se cierren clientes de la anterior.
+    // Activar la versión nueva sin esperar a que se cierren todas las pestañas.
+    await self.skipWaiting();
   })());
 });
 
